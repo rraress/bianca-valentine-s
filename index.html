@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bianca 💖</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #ffe6eb;
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+      touch-action: manipulation;
+    }
+
+    h1 {
+      margin-top: 40px;
+      color: #d6336c;
+    }
+
+    p {
+      margin: 20px;
+      font-size: 18px;
+      color: #b02a4a;
+      line-height: 1.5;
+    }
+
+    .buttons {
+      margin-top: 30px;
+      position: relative;
+      height: 260px;
+    }
+
+    button {
+      font-size: 18px;
+      padding: 14px 26px;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    #yes {
+      background-color: #ff4d6d;
+      color: white;
+    }
+
+    #no {
+      background-color: #adb5bd;
+      color: white;
+      position: absolute;
+      left: 120px;
+      top: 80px;
+    }
+
+    .heart {
+      position: fixed;
+      top: -20px;
+      font-size: 22px;
+      animation: fall linear forwards;
+      color: #ff4d6d;
+      pointer-events: none;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1 id="question">Bianca, vrei să fii Valentinul meu? 💘</h1>
+
+  <div class="buttons">
+    <button id="yes">DA 💖</button>
+    <button id="no">NU 😅</button>
+  </div>
+
+  <script>
+    const noButton = document.getElementById("no");
+    const yesButton = document.getElementById("yes");
+    const question = document.getElementById("question");
+
+    const texts = [
+      "Bianca, ești sigură? 🥺",
+      "Hai că știu că vrei 😳",
+      "NU nu e o opțiune 😭",
+      "Gândește-te la noi doi ❤️",
+      "DA e răspunsul corect 💖"
+    ];
+
+    let index = 0;
+    let yesSize = 18;
+
+    function moveNo() {
+      const maxX = window.innerWidth - 100;
+      const maxY = 180;
+
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      noButton.style.left = x + "px";
+      noButton.style.top = y + "px";
+
+      question.textContent = texts[index % texts.length];
+      index++;
+
+      yesSize += 4;
+      yesButton.style.fontSize = yesSize + "px";
+      yesButton.style.padding =
+        (14 + index * 1.5) + "px " + (26 + index * 3) + "px";
+    }
+
+    noButton.addEventListener("touchstart", moveNo);
+    noButton.addEventListener("click", moveNo);
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.textContent = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (2 + Math.random() * 3) + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 5000);
+    }
+
+    yesButton.addEventListener("click", () => {
+      document.body.innerHTML = `
+        <h1>Bianca a spus DA 😍❤️</h1>
+        <p>
+          Bianca, tu ești cel mai bun lucru care mi s-a întâmplat vreodată.
+          Vreau să știi că te iubesc foarte mult din toată inima.
+          Nu există secundă să nu mă gândesc la tine și asta mă face foarte fericit,
+          deoarece știu că am pe cine să iubesc cu adevărat și, de asemenea,
+          mă simt iubit înapoi.<br><br>
+
+          Ador momentele în care suntem împreună, fie că sunt scurte sau lungi,
+          freaky sau iubărețe.
+          Ai fost tot timpul alături de mine când mi-a fost greu și de asta,
+          Bianca…<br><br>
+
+          <strong>TE IUBESCCCCC 💖</strong>
+        </p>
+      `;
+      setInterval(createHeart, 300);
+    });
+  </script>
+
+</body>
+</html>
